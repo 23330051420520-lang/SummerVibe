@@ -1,0 +1,235 @@
+/* 1. Definición de Variables CSS */
+:root {
+    --color-primary: #FF7700;
+    /* Naranja Vibrante */
+    --color-secondary: #00A8E8;
+    /* Azul Verano */
+    --color-text-dark: #333333;
+    --color-text-light: #ffffff;
+    --color-background-light: #f8f8f8;
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+    --shadow-card: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. Resets Globales y Tipografía */
+body {
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background-light);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    /* Desplazamiento suave al hacer clic en links */
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    text-align: center;
+}
+
+h2 {
+    font-size: 2.5em;
+    padding-top: 30px;
+    margin-bottom: 5px;
+}
+
+/* 3. Header/Banner (Uso de Pseudo-elementos y Transiciones) */
+.header {
+    background-color: var(--color-secondary);
+    color: var(--color-text-light);
+    text-align: center;
+    padding: 80px 20px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    z-index: 1;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    /* Superposición para oscurecer imagen de fondo */
+    z-index: -1;
+}
+
+.header h1 {
+    color: var(--color-text-light);
+    font-size: 4em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.header button {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    border: none;
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease-in-out, transform 0.2s;
+}
+
+.header button:hover {
+    background-color: #ffb74d;
+    /* Tono más claro */
+    transform: scale(1.05);
+}
+
+/* 4. Navbar (Uso de Flexbox y Sticky Position) */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    background-color: var(--color-text-dark);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.navbar a {
+    color: var(--color-text-light);
+    text-decoration: none;
+    padding: 15px 25px;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.navbar a:hover {
+    background-color: var(--color-primary);
+}
+
+/* 5. Estilos de Contenido y Grid (CSS Grid) */
+.section-content {
+    padding: 50px 5%;
+}
+
+/* Secciones alternadas para mejor distinción */
+.section-content:nth-child(odd) {
+    background-color: white;
+}
+
+.grid-container {
+    display: grid;
+    /* Grid dinámico que ajusta columnas de 300px a 1fr */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* 6. Estilos de Tarjeta (Transiciones y Sombra Avanzada) */
+.card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    /* Efecto 3D sutil */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card-icon {
+    font-size: 3em;
+    color: var(--color-secondary);
+    margin-bottom: 15px;
+    transition: transform 0.3s;
+}
+
+.card:hover .card-icon {
+    transform: scale(1.1);
+    /* Ícono resalta al pasar el mouse */
+}
+
+/* Estilos de Lista para la sección Moda */
+.card ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin-top: 15px;
+}
+
+.card ul li {
+    /* Lista con borde izquierdo como indicador */
+    background: linear-gradient(to right, var(--color-primary) 5px, transparent 5px);
+    background-repeat: no-repeat;
+    padding-left: 15px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+/* 7. Footer */
+footer {
+    background-color: var(--color-text-dark);
+    color: var(--color-background-light);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+}
+
+/* 8. Responsive Design (Media Queries) */
+@media (max-width: 768px) {
+    .header {
+        padding: 50px 20px;
+    }
+
+    .header h1 {
+        font-size: 3em;
+    }
+
+    .navbar {
+        /* En móviles, la navegación se apila */
+        flex-direction: column;
+    }
+
+    .navbar a {
+        padding: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    h2 {
+        font-size: 2em;
+    }
+
+    /* Ajuste del botón de idioma para móviles */
+    .lang-toggle {
+        top: 10px;
+        right: 10px;
+    }
+}
+
+/* Estilo adicional para el botón de cambio de idioma */
+.lang-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background-color: var(--color-secondary);
+    color: var(--color-text-light);
+    border: 2px solid var(--color-primary);
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.lang-toggle:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-secondary);
+}
